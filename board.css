@@ -1,0 +1,209 @@
+.ms {
+  /* The numbers keep the colors Minesweeper players read at a glance (1 blue, 2 green, 3 red and on),
+     tuned for each theme; everything else is the app's own tokens. */
+  --ms-n1: #6cb0ff;
+  --ms-n2: #6fd38a;
+  --ms-n3: #ff7a66;
+  --ms-n4: #b59cff;
+  --ms-n5: #ffb066;
+  --ms-n6: #5fd6d0;
+  --ms-n7: var(--fg-1);
+  --ms-n8: var(--fg-3);
+  --ms-closed: var(--line-1);
+  --ms-closed-hover: var(--line-2);
+  --ms-open: var(--bg-0);
+  --ms-max-cell: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.ms[data-theme="light"] {
+  --ms-n1: #1d63d6;
+  --ms-n2: #217a3c;
+  --ms-n3: #cc3b26;
+  --ms-n4: #5a3fbf;
+  --ms-n5: #9a5800;
+  --ms-n6: #0d7f7a;
+}
+
+.ms[data-place="card"] { --ms-max-cell: 44px; }
+
+.ms-head {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-4);
+}
+
+.ms-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ms-number {
+  color: var(--fg-1);
+  font-family: var(--font-mono);
+  font-size: var(--text-md);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-tight);
+  font-variant-numeric: tabular-nums;
+}
+
+.ms-number[data-quiet] { color: var(--fg-2); }
+.ms-number[data-alert] { color: var(--warn); }
+
+.ms-new { margin-inline-start: auto; }
+
+.ms-frame {
+  --gap: 2px;
+  width: min(100%, calc(var(--cols) * var(--ms-max-cell)));
+  margin-inline: auto;
+  container-type: inline-size;
+}
+
+.ms-board {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: var(--gap);
+  border-radius: var(--radius-s);
+  outline: none;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.ms-frame:has(.ms-board[data-dense]) { --gap: 1px; }
+
+.ms-board:focus-visible { box-shadow: var(--focus-ring); }
+
+.ms-cell {
+  --cell: calc((100cqw - (var(--cols) - 1) * var(--gap)) / var(--cols));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  min-width: 0;
+  border-radius: var(--radius-xs);
+  background: var(--ms-open);
+  font-family: var(--font-mono);
+  font-size: calc(var(--cell) * 0.6);
+  font-weight: var(--weight-semibold);
+  line-height: 1;
+  cursor: default;
+}
+
+
+.ms-cell[data-state="closed"],
+.ms-cell[data-state="flag"] {
+  background: var(--ms-closed);
+  box-shadow: inset 0 1px 0 var(--line-2);
+  cursor: pointer;
+}
+
+.ms-board[data-status="ready"] .ms-cell[data-state="closed"]:hover,
+.ms-board[data-status="playing"] .ms-cell[data-state="closed"]:hover,
+.ms-board[data-status="ready"] .ms-cell[data-state="flag"]:hover,
+.ms-board[data-status="playing"] .ms-cell[data-state="flag"]:hover {
+  background: var(--ms-closed-hover);
+}
+
+.ms-board[data-status="won"] .ms-cell,
+.ms-board[data-status="lost"] .ms-cell { cursor: default; }
+
+.ms-cell[data-n="1"] { color: var(--ms-n1); }
+.ms-cell[data-n="2"] { color: var(--ms-n2); }
+.ms-cell[data-n="3"] { color: var(--ms-n3); }
+.ms-cell[data-n="4"] { color: var(--ms-n4); }
+.ms-cell[data-n="5"] { color: var(--ms-n5); }
+.ms-cell[data-n="6"] { color: var(--ms-n6); }
+.ms-cell[data-n="7"] { color: var(--ms-n7); }
+.ms-cell[data-n="8"] { color: var(--ms-n8); }
+
+.ms-cell[data-cursor] { box-shadow: inset 0 0 0 2px var(--accent); }
+
+.ms-mark {
+  width: 64%;
+  height: 64%;
+  overflow: visible;
+}
+
+.ms-pole {
+  fill: none;
+  stroke: var(--fg-2);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.ms-pennant { fill: var(--danger); }
+
+.ms-spike {
+  fill: none;
+  stroke: var(--fg-1);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.ms-body { fill: var(--fg-1); }
+.ms-shine { fill: var(--ms-open); }
+
+.ms-cell[data-boom] { background: var(--danger); }
+.ms-cell[data-boom] .ms-spike { stroke: var(--bg-0); }
+.ms-cell[data-boom] .ms-body { fill: var(--bg-0); }
+.ms-cell[data-boom] .ms-shine { fill: var(--danger); }
+
+.ms-cross {
+  fill: none;
+  stroke: var(--danger);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.ms-cell[data-wrong] .ms-pennant { fill: var(--fg-3); }
+
+.ms-board[data-status="lost"] .ms-cell[data-state="closed"] { opacity: 0.6; }
+
+.ms-away {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-m);
+  background: var(--bg-2);
+}
+
+.ms-away-text {
+  margin: 0;
+  color: var(--fg-2);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+}
+
+.ms-foot {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.ms-foot-text {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  color: var(--fg-3);
+  font-size: var(--text-xs);
+  line-height: var(--leading-body);
+}
+
+.ms-foot-text[data-state] { color: var(--fg-2); font-size: var(--text-sm); }
+
+.ms-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

@@ -1,0 +1,18 @@
+{
+  "name": "infinitary-minesweeper",
+  "version": "0.1.0",
+  "description": "A Minesweeper game as an Infinitary panel: three levels, flags, chording, a clock and best times kept.",
+  "license": "MIT",
+  "author": "Jeffry Degrande",
+  "repository": "github:jeffrydegrande/infinitary-minesweeper",
+  "files": [
+    "manifest.json",
+    "panel.tsx",
+    "Minesweeper.tsx",
+    "game.ts",
+    "board.css",
+    "cards/board.tsx",
+    "README.md",
+    "LICENSE"
+  ]
+}

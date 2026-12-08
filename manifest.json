@@ -1,0 +1,41 @@
+{
+  "api": 2,
+  "name": "Jeffry Degrande",
+  "title": "Minesweeper",
+  "version": "0.1.0",
+  "placement": {
+    "x": "right",
+    "y": "bottom"
+  },
+  "order": 60,
+  "presence": {
+    "always": true
+  },
+  "cards": {
+    "board": {
+      "view": "board",
+      "title": "Minesweeper",
+      "width": "wide"
+    }
+  },
+  "header": [
+    {
+      "id": "board",
+      "icon": "open",
+      "label": "Play on a larger board",
+      "emits": "board"
+    }
+  ],
+  "commands": [
+    {
+      "id": "open-board",
+      "label": "Play Minesweeper on a larger board",
+      "emits": "board",
+      "words": [
+        "mines",
+        "game",
+        "expert"
+      ]
+    }
+  ]
+}
